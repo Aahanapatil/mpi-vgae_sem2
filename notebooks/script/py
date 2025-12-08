@@ -1,0 +1,25 @@
+import pandas as pd
+
+# Load the CSV (replace with your actual filename)
+df = pd.read_csv("C:\Users\This Pc\Downloads\pathbank_all_metabolites.csv\pathbank_all_metabolites.csv")
+
+# Check the columns to confirm their names
+print(df.columns)
+
+# Function to map KEGG IDs → PathBank Pathways
+def map_kegg_to_pathbank_pathways(kegg_ids):
+    mapping = {}
+    for kegg in kegg_ids:
+        # Find rows where KEGG ID matches
+        match = df[df["KEGG ID"] == kegg]
+        if not match.empty:
+            mapping[kegg] = list(zip(match["PathBank ID"], match["Pathway Name"]))
+        else:
+            mapping[kegg] = None
+    return mapping
+
+# Example usage
+kegg_list = ["C00031", "C00123"]  # put your KEGG IDs here
+result = map_kegg_to_pathbank_pathways(kegg_list)
+
+print(result)
